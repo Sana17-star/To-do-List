@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Dream Planner</title>
+
+<style>
+body {
+  background: linear-gradient(-45deg, #ffe4ec, #ffd6e7, #fbcfe8, #fff1f7);
+  background-size: 400% 400%;
+  animation: bg 10s ease infinite;
+}
+
+/* tooltip style */
+.tooltip {
+  position: relative;
+}
+
+.tooltip:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ec4899;
+  color: white;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5">
+
+<div class="w-full max-w-2xl">
+
+  <div class="text-center mb-10">
+    <h1 class="text-5xl font-bold text-pink-600">✨ My Dream Planner</h1>
+    <p class="text-pink-500 mt-2">Stay productive 🌸</p>
+  </div>
+
+  <div class="backdrop-blur-xl bg-white/60 border border-pink-200 rounded-3xl shadow-2xl p-8">
+
+    <!-- INPUT -->
+    <div class="flex gap-3">
+      <input id="taskInput"
+        class="flex-1 p-4 rounded-2xl border border-pink-200 outline-none focus:ring-2 focus:ring-pink-400"
+        placeholder="Write your task..." />
+
+      <button id="addBtn"
+        class="tooltip cursor-pointer bg-pink-500 hover:bg-pink-600 text-white px-6 rounded-2xl"
+        data-tip="Add Task">
+        Add
+      </button>
+    </div>
+
+    <div id="taskList" class="mt-6 space-y-3"></div>
+
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div id="taskModal"
+  class="fixed inset-0 hidden items-center justify-center bg-black/40 p-5">
+
+  <div class="bg-white rounded-3xl p-6 w-full max-w-lg relative">
+
+    <button id="closeModal"
+      class="tooltip cursor-pointer absolute top-3 right-3 bg-pink-500 text-white px-3 py-1 rounded-xl"
+      data-tip="Close">
+      ✖
+    </button>
+
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">Full Task</h2>
+
+    <p id="modalText"
+      class="text-gray-700 leading-7 whitespace-pre-wrap break-words"></p>
+
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal"
+  class="fixed inset-0 hidden items-center justify-center bg-black/40 p-5">
+
+  <div class="bg-white rounded-3xl p-6 w-full max-w-md">
+
+    <h2 class="text-xl font-bold text-pink-600 mb-4">Edit Task ✏️</h2>
+
+    <input id="editInput"
+      class="w-full p-3 border rounded-xl outline-none focus:ring-2 focus:ring-pink-400"
+      placeholder="Update task..." />
+
+    <div class="flex justify-end gap-3 mt-4">
+
+      <button id="cancelEdit"
+        class="tooltip cursor-pointer px-4 py-2 rounded-xl bg-gray-200"
+        data-tip="Cancel Changes">
+        Cancel
+      </button>
+
+      <button id="saveEdit"
+        class="tooltip cursor-pointer px-4 py-2 rounded-xl bg-pink-500 text-white"
+        data-tip="Save Changes">
+        Save
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
